@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaza Empresa Economía Hogar | Administra tu Casa con Inteligencia</title>
+<meta name="description" content="Aprende a administrar la economía de tu hogar. Guías prácticas sobre presupuesto familiar, ahorro doméstico, gastos del hogar e independencia económica familiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:      #1B6B3A;
+    --verde-mid:  #2D8653;
+    --verde-light:#E8F5EE;
+    --verde-pale: #F2FAF5;
+    --dorado:     #C8922A;
+    --dorado-light:#FDF6E8;
+    --white:      #FFFFFF;
+    --grey-50:    #F8FAFB;
+    --grey-100:   #F0F4F7;
+    --grey-200:   #E2E8F0;
+    --grey-400:   #94A3B8;
+    --grey-600:   #475569;
+    --grey-800:   #1E293B;
+    --text:       #1E293B;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+    --radius:     12px;
+    --shadow:     0 2px 16px rgba(27,107,58,0.07);
+    --shadow-md:  0 6px 32px rgba(27,107,58,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); font-size: 16px; line-height: 1.7; color: var(--text); background: var(--white); }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-200);
+    box-shadow: 0 1px 12px rgba(27,107,58,0.06);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 16px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem; color: var(--text);
+    text-decoration: none; white-space: nowrap;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--verde); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .nav-logo strong { color: var(--verde); }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    color: var(--grey-600); text-decoration: none;
+    font-size: 0.83rem; font-weight: 500;
+    padding: 6px 11px; border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover { color: var(--verde); background: var(--verde-light); }
+  .nav-search {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--grey-50); border: 1px solid var(--grey-200);
+    border-radius: 8px; padding: 6px 12px;
+  }
+  .nav-search input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: var(--font-body);
+    font-size: 0.83rem; width: 150px;
+  }
+  .nav-search input::placeholder { color: var(--grey-400); }
+  .burger { display: none; background: none; border: none; cursor: pointer; }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; border-radius: 2px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--verde-pale) 0%, #EBF5EE 50%, #F5FBF7 100%);
+    padding: 72px 24px 64px;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--grey-200);
+  }
+  .hero::after {
+    content: '🏠';
+    position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+    font-size: 9rem; opacity: 0.07; pointer-events: none;
+    filter: grayscale(1);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--verde-light); color: var(--verde);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 20px; border: 1px solid rgba(27,107,58,0.15);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.2; color: var(--text); margin-bottom: 18px;
+    max-width: 620px;
+  }
+  .hero h1 em { color: var(--verde); font-style: normal; }
+  .hero p { font-size: 1.05rem; color: var(--grey-600); max-width: 500px; margin-bottom: 32px; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--verde); color: var(--white);
+    font-weight: 600; font-size: 0.92rem;
+    padding: 12px 26px; border-radius: 8px;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,107,58,0.25); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .hero-stat strong { display: block; font-size: 1.5rem; color: var(--verde); font-family: var(--font-display); }
+  .hero-stat span { font-size: 0.8rem; color: var(--grey-600); }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 60px 24px; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 1.9rem); color: var(--text); margin-bottom: 6px; }
+  .section-sub { color: var(--grey-400); font-size: 0.92rem; margin-bottom: 36px; }
+
+  /* CATEGORIES */
+  .categories { background: var(--grey-50); }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 28px; }
+  .cat-card {
+    background: var(--white); border: 1px solid var(--grey-200);
+    border-radius: var(--radius); padding: 22px 16px;
+    text-align: center; text-decoration: none; color: var(--text);
+    transition: box-shadow 0.2s, transform 0.2s; cursor: pointer;
+  }
+  .cat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--verde-light); }
+  .cat-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .cat-card h3 { font-size: 0.88rem; font-weight: 600; color: var(--verde); margin-bottom: 4px; }
+  .cat-card p { font-size: 0.76rem; color: var(--grey-400); }
+
+  /* ARTICLES */
+  .articles-section { background: var(--white); }
+  .articles-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .filter-btn {
+    border: 1px solid var(--grey-200); background: var(--white);
+    color: var(--grey-600); font-family: var(--font-body);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 6px 16px; border-radius: 20px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--verde); color: var(--white); border-color: var(--verde); }
+  .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .article-card {
+    background: var(--white); border: 1px solid var(--grey-200);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); transition: box-shadow 0.2s, transform 0.2s; cursor: pointer;
+  }
+  .article-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .card-thumb { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .card-body { padding: 20px; }
+  .card-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 12px; margin-bottom: 10px;
+  }
+  .card-body h2 { font-size: 0.97rem; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.4; }
+  .card-body p { font-size: 0.83rem; color: var(--grey-600); line-height: 1.6; }
+  .card-read { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 0.8rem; font-weight: 600; color: var(--verde); text-decoration: none; }
+  .card-read:hover { text-decoration: underline; }
+
+  .tag-presupuesto { background: #E8F5EE; color: #1B6B3A; }
+  .tag-ahorro      { background: #FDF6E8; color: #C8922A; }
+  .tag-gastos      { background: #EEF2FF; color: #3730A3; }
+  .tag-servicios   { background: #FFF1F2; color: #BE123C; }
+  .tag-alimentacion{ background: #F0FDF4; color: #15803D; }
+  .tag-deudas      { background: #FDF4FF; color: #7E22CE; }
+  .tag-banca       { background: #EFF6FF; color: #1D4ED8; }
+
+  /* ARTICLE VIEW */
+  #article-view {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: var(--white); overflow-y: auto;
+  }
+  .article-nav {
+    background: var(--white); padding: 14px 24px;
+    display: flex; align-items: center; gap: 16px;
+    position: sticky; top: 0; z-index: 201;
+    border-bottom: 1px solid var(--grey-200);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--verde); font-size: 0.88rem; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-body);
+  }
+  .back-btn:hover { color: var(--verde-mid); }
+  .article-content { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  .article-content .art-tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 14px; margin-bottom: 16px; }
+  .article-content h1 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--text); line-height: 1.2; margin-bottom: 14px; }
+  .article-meta { font-size: 0.8rem; color: var(--grey-400); margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--grey-200); }
+  .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; color: var(--verde); margin: 36px 0 12px; }
+  .article-body h3 { font-size: 1rem; color: var(--text); margin: 22px 0 8px; font-weight: 600; }
+  .article-body p { margin-bottom: 16px; color: var(--grey-600); line-height: 1.8; }
+  .article-body ul, .article-body ol { padding-left: 22px; margin-bottom: 16px; }
+  .article-body li { margin-bottom: 8px; color: var(--grey-600); line-height: 1.7; }
+  .article-body strong { color: var(--text); }
+  .tip-box { background: var(--verde-light); border-left: 4px solid var(--verde); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0; }
+  .tip-box p { margin: 0; color: var(--verde); font-size: 0.93rem; }
+  .dorado-box { background: var(--dorado-light); border-left: 4px solid var(--dorado); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0; }
+  .dorado-box p { margin: 0; color: #92660A; font-size: 0.93rem; }
+  .ad-slot { text-align: center; padding: 14px 0; color: var(--grey-400); font-size: 0.72rem; border: 1px dashed var(--grey-200); border-radius: 6px; margin: 28px 0; }
+  .related-articles { margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--grey-200); }
+  .related-articles h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+  .related-list { display: flex; gap: 10px; flex-wrap: wrap; }
+  .related-link { background: var(--verde-pale); border: 1px solid var(--verde-light); border-radius: 8px; padding: 9px 14px; font-size: 0.82rem; color: var(--verde); text-decoration: none; font-weight: 500; }
+  .related-link:hover { background: var(--verde-light); }
+
+  /* MODALS */
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.45); align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--white); border-radius: var(--radius); max-width: 640px; width: 92%; max-height: 80vh; overflow-y: auto; padding: 32px; box-shadow: var(--shadow-md); }
+  .modal-close { float: right; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--grey-400); }
+  .modal-box h2 { font-family: var(--font-display); color: var(--verde); margin-bottom: 16px; font-size: 1.4rem; }
+  .modal-box p, .modal-box li { font-size: 0.88rem; color: var(--grey-600); line-height: 1.7; margin-bottom: 10px; }
+  .modal-box ul { padding-left: 18px; }
+  .modal-box a { color: var(--verde); }
+
+  /* COOKIE BANNER */
+  #cookie-banner {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+    background: var(--white); color: var(--text);
+    padding: 16px 24px; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.07);
+    border-top: 2px solid var(--verde-light);
+  }
+  #cookie-banner p { font-size: 0.83rem; max-width: 680px; color: var(--grey-600); }
+  #cookie-banner a { color: var(--verde); }
+  .cookie-btns { display: flex; gap: 10px; flex-shrink: 0; }
+  .btn-accept { background: var(--verde); color: var(--white); border: none; font-family: var(--font-body); font-weight: 600; font-size: 0.83rem; padding: 9px 20px; border-radius: 7px; cursor: pointer; }
+  .btn-reject { background: none; color: var(--grey-400); border: 1px solid var(--grey-200); font-family: var(--font-body); font-size: 0.83rem; padding: 9px 20px; border-radius: 7px; cursor: pointer; }
+
+  /* FOOTER */
+  footer { background: var(--grey-50); border-top: 1px solid var(--grey-200); padding: 48px 24px 24px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+  .footer-logo { font-family: var(--font-display); color: var(--verde); font-size: 1.05rem; margin-bottom: 10px; display: block; }
+  .footer-desc { font-size: 0.83rem; color: var(--grey-400); line-height: 1.6; }
+  .footer-col h4 { color: var(--text); font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 8px; }
+  .footer-col a { color: var(--grey-400); text-decoration: none; font-size: 0.83rem; }
+  .footer-col a:hover { color: var(--verde); }
+  .footer-bottom { max-width: 1100px; margin: 0 auto; border-top: 1px solid var(--grey-200); padding-top: 20px; font-size: 0.78rem; color: var(--grey-400); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links, .nav-search { display: none; }
+    .burger { display: block; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-inner > div:first-child { grid-column: span 2; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .hero::after { display: none; }
+  }
+  @media (max-width: 480px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-inner > div:first-child { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner">
+  <p>Usamos cookies propias y de terceros (incluida publicidad de Google) para mejorar tu experiencia. Lee nuestra <a href="#" onclick="openModal('privacidad')">Política de Privacidad</a> y <a href="#" onclick="openModal('cookies')">Política de Cookies</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn-accept" onclick="acceptCookies()">Aceptar</button>
+    <button class="btn-reject" onclick="rejectCookies()">Rechazar</button>
+  </div>
+</div>
+
+<!-- MODALES -->
+<div class="modal-overlay" id="modal-privacidad">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('privacidad')">✕</button>
+    <h2>Política de Privacidad</h2>
+    <p><strong>Responsable:</strong> Jose del Carmen Padilla Orozco — Plaza Empresa Economía Hogar<br><strong>Contacto:</strong> plazaempresaeconomiadelhogar@gmail.com</p>
+    <p>Este sitio web recopila únicamente los datos estrictamente necesarios para su funcionamiento. No se solicitan datos personales mediante formularios de registro.</p>
+    <p><strong>Publicidad de terceros:</strong> Utilizamos Google AdSense para mostrar anuncios. Google puede usar cookies para mostrar anuncios relevantes según visitas previas. Puedes desactivarlas en <a href="https://www.google.com/settings/ads" target="_blank">google.com/settings/ads</a>.</p>
+    <p><strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación y eliminación escribiéndonos a nuestro correo de contacto.</p>
+    <p><strong>Última actualización:</strong> Junio 2025.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-cookies">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cookies')">✕</button>
+    <h2>Política de Cookies</h2>
+    <p>Una cookie es un pequeño archivo de texto que un sitio guarda en tu dispositivo. Utilizamos:</p>
+    <ul>
+      <li><strong>Cookies técnicas:</strong> necesarias para el funcionamiento básico del sitio.</li>
+      <li><strong>Cookies analíticas:</strong> Google Analytics para medir el tráfico de forma anónima.</li>
+      <li><strong>Cookies publicitarias:</strong> Google AdSense para mostrar anuncios relevantes.</li>
+    </ul>
+    <p>Puedes aceptar o rechazar las cookies desde el banner. Más info: <a href="https://policies.google.com/technologies/ads" target="_blank">Política de Google</a>.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-legal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('legal')">✕</button>
+    <h2>Aviso Legal</h2>
+    <p><strong>Titular:</strong> Jose del Carmen Padilla Orozco<br><strong>Proyecto:</strong> Plaza Empresa Economía Hogar<br><strong>Contacto:</strong> plazaempresaeconomiadelhogar@gmail.com</p>
+    <p>El contenido de este sitio tiene fines exclusivamente informativos y educativos. No constituye asesoramiento financiero, legal ni fiscal personalizado. Consulta con un profesional antes de tomar decisiones importantes.</p>
+    <p><strong>Política editorial:</strong> Los artículos son redactados por el equipo de Plaza Empresa Economía Hogar con base en investigación de fuentes públicas verificables. No publicamos contenido patrocinado sin indicarlo expresamente.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-sobre">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('sobre')">✕</button>
+    <h2>Sobre Nosotros</h2>
+    <p>Somos <strong>Plaza Empresa Economía Hogar</strong>, un proyecto editorial independiente creado por <strong>Jose del Carmen Padilla Orozco</strong> con una misión clara: ayudar a las familias venezolanas a tomar el control de su economía doméstica.</p>
+    <p>Sabemos lo que significa llegar a fin de mes con más preguntas que respuestas sobre el dinero del hogar. Por eso creamos este espacio: guías prácticas, honestas y accesibles sobre cómo administrar los gastos del hogar, ahorrar en familia y construir una vida económica más estable.</p>
+    <p>Nuestro contenido está basado en investigación real y experiencia concreta. No somos una entidad financiera. Somos un equipo comprometido con la educación económica del hogar venezolano.</p>
+    <p><strong>Contacto:</strong> plazaempresaeconomiadelhogar@gmail.com</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-contacto">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('contacto')">✕</button>
+    <h2>Contacto</h2>
+    <p>¿Tienes una pregunta, sugerencia o quieres proponer un tema? Escríbenos directamente.</p>
+    <p>📧 <strong><a href="mailto:plazaempresaeconomiadelhogar@gmail.com">plazaempresaeconomiadelhogar@gmail.com</a></strong></p>
+    <p>Respondemos en un plazo de 24 a 48 horas hábiles. No gestionamos consultas de asesoría financiera personalizada.</p>
+    <p>Proyecto: Plaza Empresa Economía Hogar — Venezuela, disponible en toda América Latina.</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showHome()">
+      <div class="nav-logo-icon">🏠</div>
+      <span><strong>Plaza Empresa</strong> Economía Hogar</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showHome()">Inicio</a></li>
+      <li><a href="#" onclick="filterCategory('presupuesto')">Presupuesto</a></li>
+      <li><a href="#" onclick="filterCategory('ahorro')">Ahorro</a></li>
+      <li><a href="#" onclick="filterCategory('gastos')">Gastos</a></li>
+      <li><a href="#" onclick="filterCategory('servicios')">Servicios</a></li>
+      <li><a href="#" onclick="filterCategory('alimentacion')">Alimentación</a></li>
+      <li><a href="#" onclick="filterCategory('deudas')">Deudas</a></li>
+      <li><a href="#" onclick="filterCategory('banca')">Banca</a></li>
+      <li><a href="#" onclick="openModal('sobre')">Nosotros</a></li>
+    </ul>
+    <div class="nav-search">
+      <span style="color:var(--grey-400)">🔍</span>
+      <input type="search" id="searchInput" placeholder="Buscar artículos..." oninput="searchArticles(this.value)">
+    </div>
+    <button class="burger" onclick="toggleMobileMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main-site">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Educación económica y bancaria para el hogar</div>
+      <h1>Tu hogar merece una economía <em>bien administrada.</em></h1>
+      <p>Guías prácticas sobre presupuesto familiar, ahorro doméstico, control de gastos y servicios bancarios. Sin tecnicismos, con ejemplos reales.</p>
+      <a class="hero-cta" href="#articulos">Ver artículos ↓</a>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>13</strong><span>Artículos educativos</span></div>
+        <div class="hero-stat"><strong>7</strong><span>Categorías del hogar</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>Contenido gratuito</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="categories">
+    <div class="container">
+      <h2 class="section-title">¿Qué necesitas organizar hoy?</h2>
+      <p class="section-sub">Elige el tema que más le urge a tu hogar</p>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="filterCategory('presupuesto')">
+          <span class="cat-icon">📊</span>
+          <h3>Presupuesto Familiar</h3>
+          <p>Planifica los ingresos y gastos del mes</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('ahorro')">
+          <span class="cat-icon">🐷</span>
+          <h3>Ahorro Doméstico</h3>
+          <p>Cómo ahorrar dinero en casa cada mes</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('gastos')">
+          <span class="cat-icon">🧾</span>
+          <h3>Control de Gastos</h3>
+          <p>Identifica y reduce gastos innecesarios</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('servicios')">
+          <span class="cat-icon">💡</span>
+          <h3>Servicios del Hogar</h3>
+          <p>Luz, agua, gas, internet: cómo reducirlos</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('alimentacion')">
+          <span class="cat-icon">🛒</span>
+          <h3>Alimentación Inteligente</h3>
+          <p>Mercado, menú semanal y ahorro en comida</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('deudas')">
+          <span class="cat-icon">📉</span>
+          <h3>Deudas del Hogar</h3>
+          <p>Cómo organizarlas y salir de ellas</p>
+        </div>
+        <div class="cat-card" onclick="filterCategory('banca')">
+          <span class="cat-icon">🏦</span>
+          <h3>Banca para el Hogar</h3>
+          <p>Cuentas, transferencias y servicios bancarios</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="articles-section" id="articulos">
+    <div class="container">
+      <h2 class="section-title">Artículos</h2>
+      <p class="section-sub">Guías prácticas para la economía de tu hogar</p>
+      <div class="articles-filter">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">Todos</button>
+        <button class="filter-btn" onclick="filterCategory('presupuesto', this)">Presupuesto</button>
+        <button class="filter-btn" onclick="filterCategory('ahorro', this)">Ahorro</button>
+        <button class="filter-btn" onclick="filterCategory('gastos', this)">Gastos</button>
+        <button class="filter-btn" onclick="filterCategory('servicios', this)">Servicios</button>
+        <button class="filter-btn" onclick="filterCategory('alimentacion', this)">Alimentación</button>
+        <button class="filter-btn" onclick="filterCategory('deudas', this)">Deudas</button>
+        <button class="filter-btn" onclick="filterCategory('banca', this)">Banca</button>
+      </div>
+      <div class="articles-grid" id="articles-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ARTICLE VIEW -->
+<div id="article-view">
+  <div class="article-nav">
+    <button class="back-btn" onclick="closeArticle()">← Volver al blog</button>
+    <span style="color:var(--grey-400);font-size:0.78rem;" id="article-breadcrumb"></span>
+  </div>
+  <div class="article-content" id="article-content"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="footer-logo">Plaza Empresa Economía Hogar</span>
+      <p class="footer-desc">Educación económica honesta para familias venezolanas. Aprende a administrar tu hogar con inteligencia y sin complicaciones.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Categorías</h4>
+      <ul>
+        <li><a href="#" onclick="filterCategory('presupuesto')">Presupuesto Familiar</a></li>
+        <li><a href="#" onclick="filterCategory('ahorro')">Ahorro Doméstico</a></li>
+        <li><a href="#" onclick="filterCategory('gastos')">Control de Gastos</a></li>
+        <li><a href="#" onclick="filterCategory('servicios')">Servicios del Hogar</a></li>
+        <li><a href="#" onclick="filterCategory('alimentacion')">Alimentación</a></li>
+        <li><a href="#" onclick="filterCategory('deudas')">Deudas del Hogar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#" onclick="openModal('sobre')">Sobre Nosotros</a></li>
+        <li><a href="#" onclick="openModal('contacto')">Contacto</a></li>
+        <li><a href="#" onclick="openModal('privacidad')">Política de Privacidad</a></li>
+        <li><a href="#" onclick="openModal('cookies')">Política de Cookies</a></li>
+        <li><a href="#" onclick="openModal('legal')">Aviso Legal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Plaza Empresa Economía Hogar. Todos los derechos reservados.</span>
+    <span>Contenido educativo. No constituye asesoramiento financiero.</span>
+  </div>
+</footer>
+
+<script>
+const articles = [
+  {
+    id:1, category:'presupuesto', tag:'Presupuesto Familiar', tagClass:'tag-presupuesto', icon:'📊', color:'#E8F5EE',
+    title:'Cómo hacer un presupuesto familiar desde cero en 7 pasos',
+    excerpt:'Un presupuesto familiar no es una restricción: es el mapa que le dice a tu dinero a dónde ir cada mes.',
+    related:[2,3,5],
+    content:`
+      <span class="art-tag tag-presupuesto">Presupuesto Familiar</span>
+      <h1>Cómo hacer un presupuesto familiar desde cero en 7 pasos</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 9 min</p>
+      <div class="article-body">
+        <p>El presupuesto familiar es la herramienta más poderosa que existe para administrar la economía del hogar. Sin embargo, la mayoría de las familias venezolanas nunca han hecho uno formal. El resultado es predecible: dinero que "desaparece", tensiones al final del mes y la sensación permanente de que nunca alcanza. Este artículo te guía paso a paso para construir tu primer presupuesto familiar real.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>¿Por qué la mayoría de los hogares no tiene presupuesto?</h2>
+        <p>La razón más común es que hacer un presupuesto suena complicado o restrictivo. En realidad, es todo lo contrario: un presupuesto bien hecho te da libertad porque sabes exactamente cuánto puedes gastar en cada cosa sin angustia. El presupuesto no te dice que no puedes gastar; te dice cuánto puedes gastar con tranquilidad.</p>
+        <h2>Paso 1: Suma todos los ingresos del hogar</h2>
+        <p>El primer número que necesitas es el ingreso neto mensual total del hogar. Incluye el sueldo de todos los adultos que contribuyen a los gastos, ingresos por trabajo independiente, remesas que recibes regularmente, y cualquier ingreso fijo recurrente. Si el ingreso varía, usa el promedio de los últimos 3 meses y trabaja con el número más bajo para ser conservador.</p>
+        <div class="tip-box"><p>💡 <strong>Importante:</strong> Trabaja siempre con el dinero que realmente llega a tu cuenta, no con lo que "deberías" ganar o con pagos que aún no has cobrado.</p></div>
+        <h2>Paso 2: Lista todos los gastos fijos</h2>
+        <p>Los gastos fijos son los que pagas todos los meses por un monto igual o muy similar. Para un hogar venezolano típico incluyen: alquiler o cuota de hipoteca, servicios básicos (electricidad, agua, gas, internet), transporte habitual, seguros de salud o vehículo, y cuotas de deudas. Suma todos y anota el total. Ese es tu piso mensual: lo mínimo que gastas aunque no hagas nada especial.</p>
+        <h2>Paso 3: Estima los gastos variables</h2>
+        <p>Los gastos variables cambian cada mes: alimentación, medicamentos, ropa, entretenimiento, mantenimiento del hogar. Para estimarlos revisa los últimos 2 meses de movimientos en tu cuenta o en tu billetera móvil. Agrúpalos en categorías grandes. El promedio de cada categoría es tu punto de partida.</p>
+        <h2>Paso 4: Compara ingresos vs. gastos totales</h2>
+        <p>Suma todos tus gastos fijos y variables. Compara con el ingreso total. Si los gastos superan el ingreso, tienes un déficit que requiere acción inmediata. Si hay diferencia positiva, eso es lo que queda disponible para ahorro y metas del hogar.</p>
+        <h2>Paso 5: Asigna un límite a cada categoría</h2>
+        <p>Con los datos anteriores, establece un límite mensual para cada categoría de gasto variable. Una guía útil para hogares es la regla 50/30/20 adaptada al hogar: 50% para necesidades básicas (alquiler, comida, servicios, transporte), 30% para gastos variables y ocio familiar, y 20% para ahorro y pago de deudas.</p>
+        <h2>Paso 6: Incluye el ahorro como un gasto fijo</h2>
+        <p>El error más común es tratar el ahorro como "lo que sobra al final del mes". Eso garantiza que nunca haya ahorro. En cambio, incluye una partida de ahorro en tu presupuesto desde el principio, como si fuera un gasto fijo más. El monto puede ser pequeño al inicio, lo importante es que sea consistente.</p>
+        <h2>Paso 7: Revisa el presupuesto cada mes</h2>
+        <p>Un presupuesto no es un documento que se hace una vez. Es un plan vivo que se ajusta cada mes según la realidad. Al final de cada mes compara lo que planeaste con lo que realmente pasó. Esa comparación es tu herramienta de aprendizaje más valiosa.</p>
+        <h2>Conclusión</h2>
+        <p>Hacer un presupuesto familiar no toma más de dos horas la primera vez. Después, mantenerlo actualizado es cuestión de 20-30 minutos al mes. Ese tiempo es la inversión más rentable que puede hacer un hogar: la diferencia entre vivir con angustia financiera y vivir con claridad sobre el dinero.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:2, category:'ahorro', tag:'Ahorro Doméstico', tagClass:'tag-ahorro', icon:'🐷', color:'#FDF6E8',
+    title:'10 estrategias reales para ahorrar dinero en el hogar cada mes',
+    excerpt:'Ahorrar en el hogar no significa privarse de todo. Significa tomar decisiones inteligentes sobre cómo se usa cada bolívar.',
+    related:[1,3,6],
+    content:`
+      <span class="art-tag tag-ahorro">Ahorro Doméstico</span>
+      <h1>10 estrategias reales para ahorrar dinero en el hogar cada mes</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>Ahorrar en el hogar no es un acto de sacrificio: es un ejercicio de inteligencia doméstica. Muchos hogares desperdician entre el 15% y el 25% de sus ingresos en gastos que se podrían reducir sin afectar la calidad de vida. Este artículo presenta 10 estrategias concretas y aplicables desde esta semana.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>1. Planifica el menú semanal antes de ir al mercado</h2>
+        <p>Ir al mercado sin una lista y sin un menú planificado es la forma más rápida de gastar de más en comida. Cuando sabes exactamente qué vas a cocinar durante la semana, compras solo lo necesario, reduces el desperdicio de alimentos y evitas las compras impulsivas. Una familia que planifica su menú puede reducir el gasto en alimentación entre un 20% y un 30%.</p>
+        <h2>2. Audita tus suscripciones cada tres meses</h2>
+        <p>Haz una lista de todos los servicios que pagas mensualmente: streaming, música, aplicaciones, membresías. Para cada uno pregúntate: ¿lo usé al menos una vez esta semana? Si la respuesta es no, cancela. Muchos hogares pagan por 3 o 4 servicios que apenas usan.</p>
+        <h2>3. Reduce el consumo eléctrico con hábitos simples</h2>
+        <p>Apagar los aparatos en standby, usar bombillas LED, lavar la ropa en agua fría y aprovechar la luz natural puede reducir la factura eléctrica entre un 15% y un 20%. Son cambios de hábito que no cuestan nada pero generan ahorro mes a mes.</p>
+        <div class="tip-box"><p>💡 <strong>Dato útil:</strong> Los aparatos en modo standby (televisores, cargadores conectados sin usar, microondas con reloj) pueden representar hasta el 10% de tu consumo eléctrico mensual.</p></div>
+        <h2>4. Cocina en cantidad y congela</h2>
+        <p>Preparar comida en grandes cantidades una o dos veces por semana (batch cooking) reduce el tiempo en cocina, el consumo de gas y la tentación de pedir comida a domicilio cuando estás cansado. Una olla grande de sopa o de granos rinde varios días y cuesta mucho menos por porción que cualquier alternativa rápida.</p>
+        <h2>5. Compara precios antes de compras grandes</h2>
+        <p>Para cualquier compra superior a un monto que definas (por ejemplo, el equivalente a una semana de mercado), busca al menos tres precios antes de decidir. Esta regla simple puede ahorrarte entre un 10% y un 40% en electrodomésticos, ropa, medicamentos y otros artículos del hogar.</p>
+        <h2>6. Establece un fondo para gastos inesperados del hogar</h2>
+        <p>Los imprevistos del hogar (una tubería rota, un electrodoméstico dañado, una enfermedad) son los que más desestabilizan el presupuesto familiar. Un fondo de emergencia doméstico equivalente a uno o dos meses de gastos básicos evita que estos eventos se conviertan en crisis financieras.</p>
+        <h2>7. Reduce los gastos de transporte</h2>
+        <p>Organizar los viajes del día en una sola salida, compartir transporte con vecinos o familiares, y usar el transporte público cuando sea posible puede reducir significativamente el gasto mensual en movilidad.</p>
+        <h2>8. Negocia las tarifas de servicios</h2>
+        <p>Muchos proveedores de internet, seguros y otros servicios ofrecen mejores tarifas si las solicitas directamente. Una llamada al servicio al cliente pidiendo la mejor tarifa disponible o amenazando con cancelar puede resultar en descuentos reales.</p>
+        <h2>9. Compra en temporadas de descuento</h2>
+        <p>Ropa, útiles escolares y artículos del hogar tienen ciclos de precio. Comprar ropa de invierno al final del invierno, o útiles escolares fuera de temporada escolar, puede representar ahorros de entre el 30% y el 50%.</p>
+        <h2>10. Págate a ti mismo primero</h2>
+        <p>El día que recibes el ingreso del hogar, transfiere inmediatamente el monto destinado al ahorro a una cuenta separada. Lo que no ves, no lo gastas. Esta regla simple es la que más diferencia hace en la construcción de ahorro real en el hogar.</p>
+        <h2>Conclusión</h2>
+        <p>No necesitas aplicar las 10 estrategias al mismo tiempo. Elige dos o tres que sean más aplicables a tu situación actual, impleméntalas durante un mes y mide el resultado. Luego suma otra. El ahorro doméstico sostenible se construye con hábitos pequeños y consistentes, no con sacrificios heroicos puntuales.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:3, category:'gastos', tag:'Control de Gastos', tagClass:'tag-gastos', icon:'🧾', color:'#EEF2FF',
+    title:'Gastos ocultos del hogar: los que no ves pero te cuestan más',
+    excerpt:'Hay gastos en tu hogar que nadie menciona en las guías de presupuesto, pero que silenciosamente se llevan una parte importante de tus ingresos.',
+    related:[1,2,4],
+    content:`
+      <span class="art-tag tag-gastos">Control de Gastos</span>
+      <h1>Gastos ocultos del hogar: los que no ves pero te cuestan más</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>Cuando las familias hacen su primer presupuesto, invariablemente descubren que sus gastos reales son mayores que los que creían tener. La diferencia casi siempre está en los gastos ocultos: aquellos que no aparecen en los recibos mensuales principales pero que se acumulan silenciosamente durante el mes. Conocerlos es el primer paso para controlarlos.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>¿Qué son los gastos ocultos del hogar?</h2>
+        <p>Son gastos que ocurren con regularidad pero que no consideramos "gastos fijos" porque no tienen una fecha de cobro establecida. Incluyen tanto los gastos pequeños y frecuentes (el café, el transporte extra, la compra impulsiva) como los gastos irregulares pero predecibles (el mantenimiento del carro, los útiles escolares, los regalos de cumpleaños, la ropa de temporada).</p>
+        <h2>Los gastos ocultos más comunes en el hogar venezolano</h2>
+        <h3>1. El desperdicio de alimentos</h3>
+        <p>Se estima que los hogares latinoamericanos desperdician entre el 20% y el 30% de los alimentos que compran. Si gastas 100 dólares al mes en comida, entre 20 y 30 se van a la basura. Planificar el menú y comprar con lista reduce este desperdicio drásticamente.</p>
+        <h3>2. Las comisiones bancarias</h3>
+        <p>Comisiones por mantenimiento de cuenta, por transferencias, por uso de cajero de otra red. Son pequeñas individualmente, pero sumadas al año pueden representar el equivalente a varios días de salario familiar.</p>
+        <h3>3. Las multas y recargos por pagos tardíos</h3>
+        <p>Pagar servicios o deudas después de la fecha de vencimiento genera recargos que se acumulan. Un sistema simple de recordatorios en el teléfono puede eliminar completamente este gasto.</p>
+        <h3>4. Los gastos de ocio no planificados</h3>
+        <p>Salidas espontáneas, compras de aplicaciones, propinas de delivery. No están en el presupuesto porque "son pequeños", pero sumados pueden representar entre el 5% y el 10% del ingreso mensual.</p>
+        <h3>5. El mantenimiento diferido del hogar</h3>
+        <p>Posponer una reparación pequeña (una fuga de agua, un cable eléctrico defectuoso, una bisagra rota) casi siempre resulta en una reparación más grande y costosa después. El mantenimiento preventivo barato hoy evita el gasto grande de mañana.</p>
+        <div class="dorado-box"><p>⚠️ <strong>Dato:</strong> Una fuga de agua pequeña que gotea constantemente puede desperdiciar hasta 30 litros de agua al día y aumentar tu factura mensual de forma significativa.</p></div>
+        <h3>6. Los gastos por conveniencia</h3>
+        <p>Comprar agua embotellada en lugar de filtrar, pagar el lavado del carro en lugar de hacerlo en casa, pedir delivery en lugar de cocinar. Cada uno de estos tiene un costo de conveniencia: la diferencia entre lo que pagas y lo que costaría la alternativa más económica.</p>
+        <h2>Cómo identificar los gastos ocultos de tu hogar</h2>
+        <p>El método más efectivo es llevar un registro detallado de gastos durante 30 días completos. Anota absolutamente todo lo que gastas, sin importar el monto. Al final del mes, categoriza y suma. Los gastos que te sorprendan por su magnitud total son tus gastos ocultos prioritarios.</p>
+        <h2>Cómo presupuestar los gastos irregulares</h2>
+        <p>Para los gastos predecibles pero irregulares (útiles escolares, ropa de temporada, mantenimiento del carro, regalos), calcula cuánto gastas en promedio al año en cada categoría y divídelo entre 12. Esa cantidad mensual es lo que debes apartar cada mes en una cuenta o sobrecito específico para ese propósito. Cuando llegue el gasto, el dinero ya está separado.</p>
+        <h2>Conclusión</h2>
+        <p>Los gastos ocultos no son el enemigo: la ignorancia sobre ellos sí lo es. Una vez que los identificas y los incluyes en tu planificación, dejan de ser sorpresas y se convierten en partidas más del presupuesto familiar. Eso transforma la angustia financiera en control real.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:4, category:'servicios', tag:'Servicios del Hogar', tagClass:'tag-servicios', icon:'💡', color:'#FFF1F2',
+    title:'Cómo reducir la factura de electricidad en el hogar sin invertir dinero',
+    excerpt:'El consumo eléctrico es uno de los gastos más controlables del hogar. Con cambios de hábito, puedes reducir tu factura entre un 15% y un 30%.',
+    related:[3,5,1],
+    content:`
+      <span class="art-tag tag-servicios">Servicios del Hogar</span>
+      <h1>Cómo reducir la factura de electricidad en el hogar sin invertir dinero</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>La electricidad es uno de los servicios domésticos que más impacta el presupuesto familiar, especialmente en hogares con varios miembros. La buena noticia es que una parte significativa del consumo eléctrico de un hogar típico se puede reducir con cambios de hábito que no cuestan nada. Este artículo te explica exactamente cómo hacerlo.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>Entiende primero qué consume más en tu hogar</h2>
+        <p>Los aparatos que más electricidad consumen en un hogar típico son el aire acondicionado y calentadores (30-50% del consumo total), la nevera o refrigerador (15-20%), la lavadora y secadora (10-15%), el calentador de agua eléctrico (10-15%), y el televisor y equipos electrónicos (5-10%). Conocer esta distribución te ayuda a saber dónde enfocar los esfuerzos de ahorro.</p>
+        <h2>Hábitos que reducen el consumo sin costo</h2>
+        <h3>La nevera</h3>
+        <p>No abras la nevera sin saber qué vas a buscar. Cada vez que la abres, entra aire caliente y el compresor trabaja más para volver a la temperatura correcta. Mantén la nevera entre el 70% y el 80% de su capacidad (demasiado vacía o demasiado llena consume más). Deja que los alimentos calientes se enfríen a temperatura ambiente antes de meterlos al refrigerador.</p>
+        <h3>El televisor y los electrónicos</h3>
+        <p>Apaga los dispositivos completamente en lugar de dejarlos en standby. El modo standby puede representar hasta el 10% del consumo eléctrico total del hogar. Una regleta con interruptor que desconecte todos los equipos del entretenimiento con un solo botón es la solución más práctica.</p>
+        <div class="tip-box"><p>💡 <strong>Hábito simple:</strong> Establece una hora límite de pantallas en el hogar. Además de reducir el consumo eléctrico, mejora la calidad del sueño de toda la familia.</p></div>
+        <h3>La iluminación</h3>
+        <p>Aprovecha al máximo la luz natural durante el día. Apaga las luces de los cuartos donde no hay nadie. Si aún tienes bombillas incandescentes, sustitúyelas por LED cuando se quemen: las LED consumen hasta un 80% menos de energía y duran mucho más.</p>
+        <h3>La lavadora</h3>
+        <p>Lava con agua fría siempre que sea posible. El 90% del consumo eléctrico de una lavadora va en calentar el agua. Lava cargas completas, no cargas pequeñas. Si tienes secadora, úsala lo menos posible y aprovecha el sol y el viento para secar la ropa.</p>
+        <h3>El calentador de agua</h3>
+        <p>Si tienes calentador eléctrico, no lo dejes encendido las 24 horas. Enciéndelo 30 minutos antes de usarlo y apágalo después. Este hábito solo puede reducir el consumo del calentador hasta en un 50%.</p>
+        <h2>Organiza el consumo con horarios</h2>
+        <p>En muchos sistemas eléctricos, el costo de la electricidad varía según la hora del día. Usar la lavadora, el lavavajillas y otros aparatos de alto consumo fuera de las horas pico (generalmente entre las 6pm y las 10pm) puede reducir la factura si tu proveedor aplica tarifas diferenciadas.</p>
+        <h2>Involucra a toda la familia</h2>
+        <p>Los hábitos de ahorro eléctrico funcionan solo si los practica toda la familia. Explica a los niños por qué se apagan las luces y se cierran los grifos. Hazlo un juego: compara la factura del mes actual con la del mes anterior y celebra cuando baja. La conciencia colectiva es la herramienta más poderosa para reducir el consumo del hogar.</p>
+        <h2>Conclusión</h2>
+        <p>Reducir la factura eléctrica no requiere inversión inicial ni cambios radicales. Requiere consistencia en hábitos simples que, sumados, generan un ahorro mensual real. Empieza por los dos o tres hábitos que más fácil te sea adoptar y mide el resultado en la próxima factura.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:5, category:'alimentacion', tag:'Alimentación Inteligente', tagClass:'tag-alimentacion', icon:'🛒', color:'#F0FDF4',
+    title:'Cómo hacer el mercado familiar gastando menos sin comer peor',
+    excerpt:'La alimentación es el gasto variable más grande de la mayoría de los hogares. También es el más controlable si se planifica con inteligencia.',
+    related:[2,3,6],
+    content:`
+      <span class="art-tag tag-alimentacion">Alimentación Inteligente</span>
+      <h1>Cómo hacer el mercado familiar gastando menos sin comer peor</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 9 min</p>
+      <div class="article-body">
+        <p>La alimentación suele ser el gasto variable más alto de cualquier hogar. También es el más fácil de optimizar con planificación. No se trata de comer peor o de privarse: se trata de comprar con inteligencia para que el dinero rinda más y el desperdicio sea mínimo. En este artículo te explicamos cómo hacerlo.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>El error más caro: ir al mercado sin lista</h2>
+        <p>Ir al supermercado o al mercado sin una lista clara es la causa número uno de gasto excesivo en alimentación. Sin lista, compras por impulso, compras cosas que ya tienes en casa y compras productos que no usarás antes de que se venzan. Según estudios de comportamiento del consumidor, las personas que van sin lista gastan entre un 20% y un 40% más que quienes van con lista.</p>
+        <h2>El sistema de menú semanal</h2>
+        <p>Antes de hacer cualquier lista, planifica el menú de la semana. Decide qué vas a desayunar, almorzar y cenar cada día. A partir de esas decisiones, haz la lista de ingredientes que necesitas. Este sistema tiene tres ventajas: elimina el "¿qué comemos hoy?" diario, reduce el desperdicio de alimentos y permite hacer una sola compra semanal en lugar de varias pequeñas y más caras.</p>
+        <div class="tip-box"><p>💡 <strong>Truco de ahorro:</strong> Planifica el menú de la semana alrededor de los alimentos que ya tienes en casa. Revisa la nevera y la despensa antes de planificar y construye el menú aprovechando lo que ya está.</p></div>
+        <h2>Cómo construir la lista de mercado inteligente</h2>
+        <p>Una buena lista de mercado tiene estas características. Primero, está organizada por secciones del mercado (frutas y verduras, carnes, lácteos, abarrotes) para hacer la compra de forma eficiente sin volver sobre tus pasos. Segundo, incluye cantidades específicas, no solo los productos. Tercero, distingue entre lo que es necesario y lo que es opcional.</p>
+        <h2>Proteínas económicas pero nutritivas</h2>
+        <p>La carne no es la única fuente de proteína. Las legumbres (caraotas, lentejas, garbanzos, frijoles) son fuentes de proteína de alta calidad y muy bajo costo. Los huevos son otra fuente proteica económica y versátil. Incluir dos o tres días a la semana de proteína vegetal en el menú puede reducir significativamente el gasto en alimentación sin comprometer la nutrición.</p>
+        <h2>Alimentos de temporada y locales</h2>
+        <p>Los alimentos de temporada son siempre más baratos porque hay abundancia y no requieren transporte largo. En Venezuela, las frutas y verduras locales de temporada pueden costar la mitad o menos que los productos importados o fuera de temporada. Adaptar el menú a lo que está de temporada es una de las formas más efectivas de reducir el gasto en alimentación.</p>
+        <h2>El costo real de la comida rápida y el delivery</h2>
+        <p>Pedir comida a domicilio una vez a la semana puede parecer un gasto pequeño, pero sumado al mes representa entre 4 y 5 veces el costo de preparar la misma comida en casa. Si tu familia pide delivery dos veces por semana, ese gasto mensual podría financiar una semana completa de mercado casero bien planificado.</p>
+        <h2>Almacenamiento correcto para reducir el desperdicio</h2>
+        <p>Muchos alimentos se desperdician no porque la familia no los quiera comer, sino porque se deterioran mal almacenados. Algunas reglas básicas: las frutas y verduras tienen necesidades diferentes (algunas en nevera, otras fuera), los alimentos cocinados deben consumirse en 3 días o congelarse, y el sistema FIFO (primero en entrar, primero en salir) debe aplicarse en la nevera y la despensa.</p>
+        <h2>Conclusión</h2>
+        <p>Alimentar bien a una familia con presupuesto limitado es totalmente posible con planificación. El menú semanal, la lista organizada y la incorporación de proteínas económicas son los tres cambios que más impacto tienen. Empieza por el menú de la próxima semana y mide cuánto gastas comparado con una semana sin planificación.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:6, category:'deudas', tag:'Deudas del Hogar', tagClass:'tag-deudas', icon:'📉', color:'#FDF4FF',
+    title:'Cómo organizar y salir de las deudas del hogar paso a paso',
+    excerpt:'Las deudas no gestionadas son el mayor obstáculo para la estabilidad económica del hogar. Pero con un plan claro, cualquier familia puede salir de ellas.',
+    related:[1,2,3],
+    content:`
+      <span class="art-tag tag-deudas">Deudas del Hogar</span>
+      <h1>Cómo organizar y salir de las deudas del hogar paso a paso</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 9 min</p>
+      <div class="article-body">
+        <p>Las deudas del hogar son como una fuga de agua: si no las atiendes, el problema crece. Muchas familias viven con la angustia de deber dinero sin saber exactamente cuánto deben, a quién, con qué interés o cuándo terminan de pagar. Este artículo te da un sistema claro para organizar las deudas del hogar y un plan para eliminarlas.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>Paso 1: Haz un inventario completo de tus deudas</h2>
+        <p>Antes de hacer cualquier plan, necesitas saber exactamente qué debes. Para cada deuda anota: a quién le debes, el saldo total pendiente, la tasa de interés (si aplica), la cuota mensual mínima y la fecha de vencimiento del pago mensual. Este inventario puede ser revelador, incluso angustiante. Pero verlo con claridad es el primer paso para manejarlo.</p>
+        <h2>Paso 2: Clasifica las deudas por urgencia</h2>
+        <p>No todas las deudas son iguales. Las más urgentes son las que tienen consecuencias inmediatas si no se pagan: alquiler atrasado (riesgo de desalojo), servicios (corte del suministro), deudas con intereses muy altos que crecen rápido. Las menos urgentes son préstamos informales a familiares o amigos que pueden esperar con comunicación adecuada.</p>
+        <div class="dorado-box"><p>⚠️ <strong>Prioridad absoluta:</strong> Siempre paga primero el techo y la comida. Antes de pagar cualquier deuda, asegúrate de que el alquiler y la alimentación básica estén cubiertos.</p></div>
+        <h2>Paso 3: Elige un método de pago de deudas</h2>
+        <p>Hay dos métodos principales comprobados para pagar deudas de forma sistemática:</p>
+        <h3>Método bola de nieve</h3>
+        <p>Ordena tus deudas de menor a mayor saldo. Paga el mínimo en todas y destina el dinero extra a la deuda más pequeña hasta eliminarla. Luego ese mismo dinero extra más la cuota de la deuda eliminada va a la siguiente. Este método genera motivación rápida porque ves deudas que desaparecen pronto.</p>
+        <h3>Método avalancha</h3>
+        <p>Ordena tus deudas de mayor a menor tasa de interés. Paga el mínimo en todas y destina el extra a la de mayor interés primero. Este método es matemáticamente más eficiente porque pagas menos interés total, aunque tarda más en verse el primer resultado.</p>
+        <h2>Paso 4: Encuentra dinero extra para pagar más rápido</h2>
+        <p>Para salir de deudas más rápido necesitas o gastar menos o ganar más, idealmente ambos. En el lado del gasto: identifica tres categorías del presupuesto familiar donde puedas recortar temporalmente sin afectar las necesidades básicas. En el lado del ingreso: ¿hay algún activo del hogar que no uses y puedas vender? ¿Hay alguna habilidad que puedas monetizar temporalmente?</p>
+        <h2>Paso 5: Habla con tus acreedores si necesitas tiempo</h2>
+        <p>Si no puedes pagar una cuota, comunícate con el acreedor antes de que venza, no después. Muchos acreedores prefieren negociar un plan de pago ajustado antes que gestionar una deuda morosa. Una llamada proactiva puede resultar en una extensión de plazo, una reducción de cuota temporal o incluso una condonación parcial de intereses.</p>
+        <h2>Paso 6: No adquieras nuevas deudas mientras pagas las actuales</h2>
+        <p>Este paso parece obvio pero es donde más familias fallan. Mientras estás en modo de pago de deudas, la regla es clara: si no tienes el dinero disponible ahora, no lo compras ahora. Las únicas excepciones son emergencias de salud o de vivienda que no puedan esperar.</p>
+        <h2>Conclusión</h2>
+        <p>Salir de deudas no es rápido, pero es posible con un plan y con consistencia. El inventario claro, la priorización inteligente y el método sistemático de pago son las tres herramientas que convierten la angustia de las deudas en un proceso manejable con fecha de fin visible.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:7, category:'presupuesto', tag:'Presupuesto Familiar', tagClass:'tag-presupuesto', icon:'👨‍👩‍👧', color:'#E8F5EE',
+    title:'Cómo hablar de dinero en pareja sin que termine en discusión',
+    excerpt:'El dinero es la causa número uno de conflictos en las parejas. La razón casi nunca es la falta de dinero: es la falta de comunicación sobre él.',
+    related:[1,3,6],
+    content:`
+      <span class="art-tag tag-presupuesto">Presupuesto Familiar</span>
+      <h1>Cómo hablar de dinero en pareja sin que termine en discusión</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>Las discusiones sobre dinero en pareja rara vez son sobre el dinero en sí. Son sobre valores, prioridades, control y confianza. Dos personas pueden tener los mismos ingresos y las mismas deudas y llevar su economía doméstica de forma completamente diferente según cómo se comuniquen sobre el dinero. Este artículo te da herramientas concretas para que las conversaciones sobre finanzas en tu hogar sean productivas en lugar de conflictivas.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>Por qué el dinero genera conflicto en las parejas</h2>
+        <p>Cada persona llega a una relación con una historia financiera diferente. Cómo te criaron con respecto al dinero, si en tu familia se hablaba de finanzas o era un tema tabú, si viviste situaciones de escasez o abundancia, todo eso forma tu relación emocional con el dinero. Cuando dos personas con historias diferentes comparten una economía, los choques son inevitables si no hay comunicación explícita.</p>
+        <h2>La reunión financiera mensual del hogar</h2>
+        <p>La herramienta más efectiva para manejar el dinero en pareja es establecer una reunión financiera mensual. Una vez al mes, en un momento tranquilo y sin presión de tiempo, ambos se sientan a revisar juntos: los ingresos del mes, los gastos reales vs. el presupuesto, el estado del ahorro y las metas financieras del hogar. Esta reunión tiene reglas: no es el momento para reproches, es el momento para decisiones.</p>
+        <div class="tip-box"><p>💡 <strong>Consejo práctico:</strong> Haz la reunión financiera en un momento neutral, no justo después de un gasto que generó conflicto. El mejor momento es el primero o segundo día del mes, cuando todos están frescos y se puede planificar con calma.</p></div>
+        <h2>Las tres preguntas que debe responder cada reunión</h2>
+        <p>¿Cómo nos fue el mes pasado? (revisión de lo que pasó), ¿Qué ajustamos para el mes que viene? (decisiones concretas), ¿Cómo vamos con nuestras metas? (seguimiento del progreso hacia objetivos de mediano plazo como el fondo de emergencia, las vacaciones o el pago de una deuda).</p>
+        <h2>Cómo manejar los gastos personales en pareja</h2>
+        <p>Una de las fuentes más comunes de conflicto es cuando uno de los miembros de la pareja siente que el otro gasta "de más" en cosas personales. La solución más efectiva es asignar a cada persona un presupuesto de "dinero propio" mensual que puede gastar sin dar explicaciones. El monto lo decide la pareja según sus posibilidades, pero el principio es que cada adulto tiene autonomía sobre una parte del dinero sin necesidad de justificar cada decisión.</p>
+        <h2>Cuando los ingresos son muy diferentes</h2>
+        <p>Si uno de los dos gana significativamente más que el otro, la conversación sobre quién paga qué puede ser difícil. Hay varias formas de manejarlo: contribución proporcional al ingreso (cada uno aporta el mismo porcentaje de lo que gana), cuenta conjunta para gastos del hogar más cuentas individuales para gastos personales, o un modelo completamente conjunto donde todo entra a una sola cuenta. No hay un modelo correcto: hay el que funcione para esa pareja específica.</p>
+        <h2>Conclusión</h2>
+        <p>El dinero no tiene por qué ser un tema de conflicto en el hogar. Con comunicación regular, reglas claras y respeto mutuo por las diferencias de perspectiva, las finanzas pueden ser un proyecto conjunto que una en lugar de dividir. La reunión financiera mensual es el primer paso: empieza con la del próximo mes.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:8, category:'ahorro', tag:'Ahorro Doméstico', tagClass:'tag-ahorro', icon:'🎯', color:'#FDF6E8',
+    title:'Fondo de emergencia familiar: cuánto necesitas y cómo construirlo',
+    excerpt:'El fondo de emergencia es la diferencia entre un imprevisto que se resuelve y un imprevisto que se convierte en crisis familiar.',
+    related:[2,1,6],
+    content:`
+      <span class="art-tag tag-ahorro">Ahorro Doméstico</span>
+      <h1>Fondo de emergencia familiar: cuánto necesitas y cómo construirlo</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>Un electrodoméstico que se daña, una enfermedad inesperada, la pérdida temporal de trabajo de uno de los miembros del hogar. Estos eventos ocurren en todas las familias. La diferencia entre los que los atraviesan con estabilidad y los que entran en crisis financiera es casi siempre la misma: la existencia de un fondo de emergencia familiar. Este artículo te explica cómo construirlo.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>¿Qué es un fondo de emergencia familiar?</h2>
+        <p>Es una reserva de dinero líquido (de acceso inmediato) destinada exclusivamente a cubrir gastos urgentes e imprevistos del hogar. No es para vacaciones, no es para compras planeadas, no es para cubrir el mercado cuando el presupuesto se quedó corto. Es el escudo financiero del hogar ante lo inesperado.</p>
+        <h2>¿Cuánto debe tener un fondo de emergencia familiar?</h2>
+        <p>La recomendación estándar es que el fondo cubra entre 3 y 6 meses de los gastos esenciales del hogar. Gastos esenciales significa: alquiler, alimentación, servicios básicos, transporte y medicamentos. No el total de gastos, solo los básicos que necesitas para mantener el hogar funcionando.</p>
+        <div class="dorado-box"><p>⚠️ <strong>Ejemplo:</strong> Si los gastos esenciales de tu hogar son 500 dólares al mes, tu fondo de emergencia objetivo es entre 1.500 y 3.000 dólares. Si tus ingresos son variables o inestables, apunta a los 6 meses.</p></div>
+        <h2>¿Por qué tanto?</h2>
+        <p>Tres meses cubre la mayoría de emergencias de corto plazo: una reparación costosa del hogar, un período de enfermedad, un mes de gastos mientras se resuelve un problema laboral. Seis meses cubre situaciones más graves: pérdida de empleo que tarda en resolverse, enfermedad prolongada, emergencia familiar mayor.</p>
+        <h2>Cómo construirlo cuando el presupuesto está apretado</h2>
+        <p>La mayoría de los hogares sienten que no pueden ahorrar para un fondo de emergencia porque el dinero "no alcanza". La clave está en empezar con montos pequeños y ser consistentes. Incluso 10 o 20 dólares mensuales aparte construyen el hábito y el fondo con el tiempo.</p>
+        <h3>Estrategias para encontrar el dinero</h3>
+        <p>Revisa el presupuesto familiar e identifica una categoría donde puedas reducir temporalmente el gasto. Destina el dinero de cualquier ingreso extra (bono, trabajo adicional, venta de un artículo) íntegramente al fondo hasta llegar a la meta. Establece una transferencia automática el día que cobras, antes de gastar cualquier otra cosa.</p>
+        <h2>Dónde guardar el fondo de emergencia</h2>
+        <p>El fondo de emergencia debe estar en una cuenta separada de la cuenta de gastos diarios, de acceso inmediato (no en inversiones que tardan días en liquidarse), y sin tarjeta de débito asociada si es posible para reducir la tentación de usarlo para gastos no urgentes.</p>
+        <h2>¿Qué cuenta como emergencia?</h2>
+        <p>Cuenta como emergencia: pérdida de empleo, enfermedad grave, daño importante en la vivienda o en el vehículo principal, emergencia médica familiar. No cuenta como emergencia: las vacaciones que se acercan, la televisión que quieres cambiar, el teléfono nuevo que salió al mercado, el gasto del mercado que se pasó del presupuesto.</p>
+        <h2>Conclusión</h2>
+        <p>El fondo de emergencia familiar no es un lujo para hogares con ingresos altos. Es una necesidad básica de seguridad económica para cualquier familia. Empieza con una meta pequeña (un mes de gastos básicos), construye ese primer escalón y luego sigue. Cada mes que pasa con ese fondo creciendo es un mes que tu hogar está más protegido.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:9, category:'gastos', tag:'Control de Gastos', tagClass:'tag-gastos', icon:'📱', color:'#EEF2FF',
+    title:'Cómo usar el teléfono para controlar los gastos del hogar',
+    excerpt:'Tu teléfono puede ser la herramienta más poderosa para administrar la economía doméstica, si sabes cómo usarlo para ese propósito.',
+    related:[3,1,4],
+    content:`
+      <span class="art-tag tag-gastos">Control de Gastos</span>
+      <h1>Cómo usar el teléfono para controlar los gastos del hogar</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 7 min</p>
+      <div class="article-body">
+        <p>La mayoría de las personas ya llevan su teléfono consigo a todas partes. Eso lo convierte en la herramienta más accesible y práctica para registrar y controlar los gastos del hogar en tiempo real. En este artículo te enseñamos cómo convertir tu teléfono en un aliado de la economía doméstica sin necesidad de apps de pago ni conocimientos técnicos.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>El principio más importante: registra en el momento</h2>
+        <p>El mayor error en el control de gastos es intentar recordar lo que se gastó al final del día o de la semana. La memoria es selectiva y optimista: tiende a olvidar los gastos pequeños y a subestimar los que generan algo de culpa. La solución es registrar cada gasto inmediatamente después de hacerlo, mientras aún tienes el recibo en la mano o acabas de pagar.</p>
+        <h2>Opción 1: La hoja de cálculo en el teléfono</h2>
+        <p>Google Sheets o cualquier aplicación de hojas de cálculo disponible en tu teléfono es suficiente para llevar un registro de gastos efectivo. Crea una hoja con cuatro columnas: fecha, descripción, categoría y monto. Cada vez que gastas algo, abres la app y agregas una fila. Al final de la semana ordenas por categoría y sumas. Simple, gratuito y completamente personalizable.</p>
+        <div class="tip-box"><p>💡 <strong>Ventaja de Google Sheets:</strong> Se sincroniza automáticamente con el teléfono y la computadora, y pueden acceder a ella varios miembros de la familia desde sus propios dispositivos, lo que permite que todos registren sus gastos en el mismo documento.</p></div>
+        <h2>Opción 2: Las notas de voz</h2>
+        <p>Si escribir en el teléfono mientras pagas te resulta incómodo, usa las notas de voz. Después de cada gasto, graba un audio de 5 segundos: "Mercado, 25 dólares". Al llegar a casa, pasa los audios a tu hoja de registro. Es más rápido que escribir y captura el gasto en el momento exacto.</p>
+        <h2>Opción 3: Activar notificaciones bancarias</h2>
+        <p>Si usas cuenta bancaria o billetera digital, activa las notificaciones de cada movimiento. Cada vez que sale dinero de tu cuenta, recibes una alerta en tiempo real. Esto tiene dos ventajas: te mantiene consciente de cada gasto y te permite detectar inmediatamente cualquier movimiento no autorizado.</p>
+        <h2>Cómo revisar los gastos semanalmente</h2>
+        <p>Establece un día fijo a la semana (por ejemplo, los domingos por la noche) para revisar los gastos de la semana. En 15-20 minutos puedes categorizar todo lo registrado, comparar con el presupuesto y ajustar el plan para la semana siguiente si es necesario. Esta revisión semanal evita las sorpresas al final del mes.</p>
+        <h2>Fotografía los recibos</h2>
+        <p>Para gastos con recibo físico, fotografíalo inmediatamente con el teléfono. Crea una carpeta llamada "Recibos del hogar" en tu galería o en Google Drive. Esto te permite revisar el detalle de cualquier gasto semanas después si surge alguna duda, y es útil para reclamaciones o garantías.</p>
+        <h2>Conclusión</h2>
+        <p>No necesitas una app especial ni un sistema complejo para controlar los gastos del hogar con tu teléfono. Lo que necesitas es el hábito de registrar en el momento y la disciplina de revisar semanalmente. Empieza esta semana: abre las notas de tu teléfono y registra el próximo gasto que hagas. Ese primer registro es el inicio del control real sobre la economía de tu hogar.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:10, category:'servicios', tag:'Servicios del Hogar', tagClass:'tag-servicios', icon:'💧', color:'#FFF1F2',
+    title:'Agua, gas e internet: cómo reducir las tres facturas del hogar',
+    excerpt:'Los servicios básicos del hogar son gastos fijos, pero eso no significa que no se puedan reducir. Te explicamos cómo hacerlo en cada uno.',
+    related:[4,2,3],
+    content:`
+      <span class="art-tag tag-servicios">Servicios del Hogar</span>
+      <h1>Agua, gas e internet: cómo reducir las tres facturas del hogar</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>Los servicios básicos del hogar (agua, gas e internet) suelen tratarse como gastos fijos inamovibles. Y en cierta medida lo son: necesitas los tres para vivir y trabajar. Pero dentro de cada uno hay un margen de optimización real que la mayoría de los hogares nunca explora. Este artículo te muestra cómo reducir cada uno de forma práctica.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>El agua: hábitos que marcan la diferencia</h2>
+        <p>El consumo de agua en el hogar se puede reducir entre un 20% y un 40% con cambios de hábito que no requieren inversión. Las acciones de mayor impacto son cerrar el grifo mientras te cepillas los dientes o te enjabonas (puede ahorrar hasta 12 litros por persona por vez), tomar duchas más cortas (reducir 2 minutos la ducha diaria ahorra aproximadamente 15 litros por persona), y revisar y reparar fugas inmediatamente.</p>
+        <div class="tip-box"><p>💡 <strong>Test de fugas:</strong> Cierra todas las llaves de agua del hogar y observa el medidor durante 15 minutos. Si el medidor avanza sin que nadie esté usando agua, tienes una fuga que puede estar costándote dinero mes a mes sin que lo sepas.</p></div>
+        <h3>En la cocina</h3>
+        <p>Usa el lavavajillas solo con carga completa, o mejor, lava a mano con el grifo cerrado mientras enjabonas. Descongela alimentos en la nevera en lugar de bajo el chorro de agua. Recicla el agua de lavar verduras para regar las plantas.</p>
+        <h3>En el baño</h3>
+        <p>Instala reductores de flujo en los grifos y duchas si puedes (son económicos y fáciles de instalar). Llena la bañera solo hasta donde sea necesario, no hasta el borde. Revisa que el tanque del inodoro no tenga fugas: una fuga en el tanque puede desperdiciar hasta 200 litros de agua al día.</p>
+        <h2>El gas: eficiencia en la cocina y el calentador</h2>
+        <p>El gas del hogar se consume principalmente en la cocina y en el calentador de agua. En la cocina, usa tapas en las ollas para reducir el tiempo de cocción (y por tanto el consumo de gas) hasta en un 30%. Ajusta la llama al tamaño de la olla: una llama que sobrepasa el borde de la olla desperdicia calor y gas. Descongela los alimentos antes de cocinarlos para reducir el tiempo de cocción.</p>
+        <h3>El calentador de agua a gas</h3>
+        <p>Si tienes calentador de paso a gas, asegúrate de que esté calibrado correctamente: una temperatura demasiado alta no solo desperdicia gas sino que también representa un riesgo de quemaduras. La temperatura ideal para el agua caliente doméstica es entre 45°C y 50°C.</p>
+        <h2>El internet: paga solo por lo que usas</h2>
+        <p>El internet es el servicio donde más familias pagan de más. El primer paso es saber qué velocidad realmente necesitas. Para una familia que usa el internet para streaming de video, videollamadas y redes sociales, con 30-50 Mbps es más que suficiente. Si estás pagando por 100 Mbps o más sin una razón específica (trabajo desde casa que lo requiera, varios gamers en el hogar), probablemente estás pagando de más.</p>
+        <h3>Negociar con tu proveedor</h3>
+        <p>Los proveedores de internet reservan sus mejores ofertas para los clientes nuevos. Sin embargo, muchos ofrecen descuentos a clientes existentes si los solicitas. Llama a tu proveedor, diles que estás evaluando cambiar de proveedor y pregunta por las mejores tarifas disponibles. Esta conversación puede resultar en una reducción de hasta el 20-30% de tu tarifa mensual.</p>
+        <h2>Conclusión</h2>
+        <p>Los servicios básicos son necesarios, pero su costo no es completamente fijo. Con hábitos de consumo consciente en el agua, eficiencia en el uso del gas y una negociación activa con tu proveedor de internet, es posible reducir el gasto mensual en estos tres servicios de forma significativa y sostenida.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:11, category:'banca', tag:'Banca para el Hogar', tagClass:'tag-banca', icon:'🏦', color:'#EFF6FF',
+    title:'Cómo elegir la cuenta bancaria correcta para tu hogar',
+    excerpt:'No todas las cuentas bancarias son iguales. Elegir la correcta puede ahorrarte comisiones, facilitar tus pagos y proteger mejor el dinero del hogar.',
+    related:[12,13,1],
+    content:`
+      <span class="art-tag tag-banca">Banca para el Hogar</span>
+      <h1>Cómo elegir la cuenta bancaria correcta para tu hogar</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>La cuenta bancaria del hogar es mucho más que un lugar donde guardar dinero: es la herramienta central de la economía doméstica. A través de ella pasan los ingresos, los pagos de servicios, las transferencias y el ahorro. Elegir la cuenta equivocada puede costarte comisiones innecesarias, limitarte en los pagos y hacerte perder tiempo. Este artículo te explica qué evaluar antes de abrir o cambiar la cuenta bancaria de tu hogar.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>Tipos de cuentas bancarias que existen</h2>
+        <p>Los bancos ofrecen principalmente dos tipos de cuentas para personas naturales. La <strong>cuenta corriente</strong> está diseñada para el movimiento diario del dinero: pagos, transferencias, domiciliaciones. La <strong>cuenta de ahorro</strong> está pensada para guardar dinero que no se usará de inmediato, a veces con algún rendimiento por el saldo mantenido. Para la economía del hogar lo ideal es tener una de cada tipo: una para los gastos diarios y otra para el fondo de emergencia y las metas.</p>
+        <h2>Qué comisiones debes revisar antes de elegir</h2>
+        <p>Las comisiones bancarias son el gasto oculto más común de los hogares. Antes de abrir cualquier cuenta en un banco, revisa estos conceptos en el tarifario:</p>
+        <ul>
+          <li><strong>Comisión de mantenimiento mensual:</strong> algunos bancos cobran un monto fijo por mantener la cuenta activa.</li>
+          <li><strong>Comisión por transferencias:</strong> transferencias a otros bancos o transferencias internacionales.</li>
+          <li><strong>Comisión por uso de cajero de otra red:</strong> si usas un cajero de un banco diferente al tuyo puede generarte cobros adicionales.</li>
+          <li><strong>Comisión por saldo mínimo:</strong> algunos bancos exigen mantener un saldo mínimo y cobran si bajas de ese umbral.</li>
+        </ul>
+        <div class="tip-box"><p>💡 <strong>Consejo:</strong> Suma todas las comisiones bancarias posibles antes de abrir una cuenta. Una cuenta aparentemente "gratuita" con varias comisiones pequeñas puede costar más al año que una cuenta con cuota mensual fija baja.</p></div>
+        <h2>La banca digital: el aliado de la economía doméstica</h2>
+        <p>Los bancos con buenas aplicaciones móviles permiten administrar la economía del hogar con mucha más eficiencia. Desde el teléfono puedes pagar servicios, hacer transferencias, consultar saldos y movimientos en tiempo real, programar pagos automáticos y recibir alertas de cada movimiento. Estas funciones no son un lujo: son herramientas concretas de control financiero doméstico.</p>
+        <h2>¿Cuenta conjunta o individual para el hogar?</h2>
+        <p>En hogares donde dos personas administran los gastos juntos, una cuenta conjunta bancaria para los gastos del hogar tiene ventajas: ambos pueden ver los movimientos y hacer pagos con transparencia total. La recomendación es combinar esto con cuentas individuales para los gastos personales de cada uno, manteniendo tanto la transparencia en lo compartido como la autonomía en lo personal.</p>
+        <h2>Conclusión</h2>
+        <p>La cuenta bancaria del hogar no es una decisión menor. Una bien elegida reduce costos, facilita el control del presupuesto y hace más eficiente la administración doméstica. Dedica tiempo a comparar opciones entre los bancos disponibles y elige la que mejor se adapte al tipo y volumen de operaciones de tu hogar.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:12, category:'banca', tag:'Banca para el Hogar', tagClass:'tag-banca', icon:'💳', color:'#EFF6FF',
+    title:'Transferencias bancarias del hogar: cómo hacerlas seguras y sin errores',
+    excerpt:'Una transferencia mal hecha puede costarte tiempo, dinero y estrés. Aprende a hacerlas correctamente y a proteger el dinero de tu hogar.',
+    related:[11,13,3],
+    content:`
+      <span class="art-tag tag-banca">Banca para el Hogar</span>
+      <h1>Transferencias bancarias del hogar: cómo hacerlas seguras y sin errores</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 7 min</p>
+      <div class="article-body">
+        <p>Las transferencias bancarias son hoy el medio más común para mover el dinero del hogar: pagar el alquiler, enviar dinero a un familiar, pagar servicios o saldar una deuda. A pesar de su uso cotidiano, muchas personas las hacen sin conocer bien el proceso, lo que puede resultar en errores costosos o en caer en fraudes. Este artículo te explica cómo hacerlas correctamente y con seguridad.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>Tipos de transferencias bancarias más comunes</h2>
+        <p>Las <strong>transferencias entre cuentas del mismo banco</strong> son las más rápidas (generalmente inmediatas) y suelen ser gratuitas. Las <strong>transferencias interbancarias</strong> (hacia otro banco) pueden tardar entre horas y un día hábil y a veces tienen costo. Las <strong>transferencias internacionales</strong> son las más complejas, tardan más y tienen comisiones más altas.</p>
+        <h2>Los datos que debes verificar antes de transferir</h2>
+        <p>El error más común y costoso es equivocarse en el número de cuenta del destinatario. Antes de confirmar cualquier transferencia bancaria verifica:</p>
+        <ul>
+          <li><strong>Número de cuenta completo</strong> del destinatario, dígito por dígito.</li>
+          <li><strong>Nombre del titular</strong> de la cuenta de destino.</li>
+          <li><strong>Banco de destino</strong>, especialmente en transferencias interbancarias.</li>
+          <li><strong>Monto exacto</strong>, incluyendo decimales si aplica.</li>
+          <li><strong>Concepto o referencia</strong> si el destinatario lo requiere para identificar el pago.</li>
+        </ul>
+        <div class="dorado-box"><p>⚠️ <strong>Regla de oro:</strong> Para montos altos que transfieres por primera vez a una cuenta, haz primero una transferencia bancaria pequeña de prueba y confirma con el destinatario que la recibió antes de enviar el monto completo.</p></div>
+        <h2>Cómo proteger las transferencias del hogar contra fraudes</h2>
+        <p>Los fraudes más comunes incluyen: suplantación del destinatario (alguien que se hace pasar por tu arrendador o proveedor pidiendo que cambies el número de cuenta bancaria), phishing (correos o mensajes falsos que piden confirmar datos del banco), y llamadas falsas del banco solicitando claves o tokens. Nunca compartas tu clave bancaria con nadie. Verifica siempre por teléfono cualquier cambio de número de cuenta que te comuniquen por mensaje.</p>
+        <h2>Programar pagos automáticos</h2>
+        <p>Para los pagos del hogar que se repiten todos los meses (alquiler, cuota de préstamo, servicios), muchos bancos permiten programar transferencias automáticas en una fecha específica. Esto elimina el riesgo de olvidar un pago, evita cargos por mora y ahorra tiempo. Configúralas con al menos un día de anticipación al vencimiento real.</p>
+        <h2>Conclusión</h2>
+        <p>Las transferencias bancarias son seguras cuando se hacen con cuidado. Verificar los datos antes de confirmar, proteger tus claves bancarias y guardar siempre el comprobante de cada operación son los tres hábitos que protegen el dinero de tu hogar en cada movimiento.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  },
+  {
+    id:13, category:'banca', tag:'Banca para el Hogar', tagClass:'tag-banca', icon:'📲', color:'#EFF6FF',
+    title:'Banca digital en el hogar: cómo sacarle el máximo provecho',
+    excerpt:'La app de tu banco puede transformar la manera en que administras el dinero del hogar. Te explicamos exactamente cómo aprovecharla.',
+    related:[11,12,9],
+    content:`
+      <span class="art-tag tag-banca">Banca para el Hogar</span>
+      <h1>Banca digital en el hogar: cómo sacarle el máximo provecho</h1>
+      <p class="article-meta">Por Jose del Carmen Padilla Orozco · Plaza Empresa Economía Hogar · Lectura: 8 min</p>
+      <div class="article-body">
+        <p>La banca digital ha cambiado radicalmente la manera en que los hogares manejan su dinero. Lo que antes requería ir al banco, hacer fila y esperar, hoy se hace en segundos desde el teléfono. Sin embargo, muchas familias usan la banca digital solo para consultar el saldo, cuando en realidad ofrece herramientas mucho más potentes para administrar la economía doméstica.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+        <h2>Qué es la banca digital</h2>
+        <p>La banca digital es el acceso a los servicios del banco a través de internet, ya sea desde la página web del banco o desde su aplicación móvil. Permite realizar operaciones que antes solo se podían hacer en una sucursal bancaria física: hacer transferencias, pagar servicios, consultar estados de cuenta, bloquear tarjetas, y en algunos bancos solicitar productos financieros.</p>
+        <h2>Las funciones más útiles para el hogar</h2>
+        <h3>Movimientos en tiempo real</h3>
+        <p>Ver exactamente cuándo entró y cuándo salió cada bolívar o dólar de la cuenta bancaria, con fecha y descripción detallada, es una herramienta poderosa de control presupuestario doméstico. Tienes el historial completo disponible en cualquier momento sin tener que ir al banco.</p>
+        <h3>Alertas y notificaciones del banco</h3>
+        <p>Activa las notificaciones push de la app de tu banco para recibir un aviso inmediato de cada movimiento en la cuenta. Esto te mantiene consciente de cada gasto y te permite detectar inmediatamente cualquier movimiento no autorizado.</p>
+        <div class="tip-box"><p>💡 <strong>Hábito recomendado:</strong> Cuando recibes la notificación bancaria de un gasto, anótalo inmediatamente en tu registro de presupuesto. La notificación del banco y el registro de gastos trabajando juntos son el sistema de control financiero doméstico más efectivo.</p></div>
+        <h3>Pago de servicios desde la app del banco</h3>
+        <p>La mayoría de los bancos permiten pagar servicios públicos, telefonía, internet y otros proveedores directamente desde la aplicación bancaria. Esto elimina desplazamientos, filas y el riesgo de perder un recibo. Algunos bancos permiten guardar los pagos frecuentes como favoritos para hacerlos en segundos.</p>
+        <h3>Subcuentas de ahorro digitales</h3>
+        <p>Algunos bancos modernos ofrecen la posibilidad de crear subcuentas etiquetadas con un propósito específico dentro de la misma cuenta bancaria (fondo de emergencia, vacaciones, nuevo electrodoméstico). Esta función reproduce digitalmente el método de los sobres físicos y ayuda a organizar el ahorro del hogar por metas concretas.</p>
+        <h2>Seguridad en la banca digital</h2>
+        <p>La banca digital es segura si se usa correctamente. Usa contraseñas únicas y fuertes para tu banca (diferentes a las de correo y redes sociales). Activa la autenticación de dos factores cuando el banco la ofrezca. No accedas a la banca desde redes WiFi públicas. Cierra siempre la sesión bancaria al terminar de usar la aplicación.</p>
+        <h2>Conclusión</h2>
+        <p>La banca digital no es tecnología del futuro: es una herramienta del presente que muchos hogares aún no aprovechan completamente. Las alertas en tiempo real, el historial de movimientos bancarios, el pago de servicios desde la app y las subcuentas de ahorro son funciones que pueden transformar la manera en que tu hogar administra su dinero. El primer paso es explorar con calma todo lo que ofrece la aplicación de tu banco.</p>
+        <!-- HUECO ANUNCIO ADSENSE (insertar más tarde) -->
+        <div class="ad-slot">[ Espacio publicitario ]</div>
+      </div>`
+  }
+];
+
+function renderCards(list) {
+  const grid = document.getElementById('articles-grid');
+  grid.innerHTML = list.map(a => `
+    <article class="article-card" onclick="openArticle(${a.id})">
+      <div class="card-thumb" style="background:${a.color}">${a.icon}</div>
+      <div class="card-body">
+        <span class="card-tag ${a.tagClass}">${a.tag}</span>
+        <h2>${a.title}</h2>
+        <p>${a.excerpt}</p>
+        <span class="card-read">Leer artículo →</span>
+      </div>
+    </article>
+  `).join('');
+}
+renderCards(articles);
+
+function filterCategory(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const filtered = cat === 'all' ? articles : articles.filter(a => a.category === cat);
+  renderCards(filtered);
+  document.getElementById('articulos')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+function searchArticles(q) {
+  if (!q.trim()) { renderCards(articles); return; }
+  const lq = q.toLowerCase();
+  renderCards(articles.filter(a => a.title.toLowerCase().includes(lq) || a.excerpt.toLowerCase().includes(lq) || a.tag.toLowerCase().includes(lq)));
+}
+
+function openArticle(id) {
+  const a = articles.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('article-breadcrumb').textContent = a.tag;
+  const relatedHTML = a.related.map(rid => articles.find(x => x.id === rid)).filter(Boolean)
+    .map(r => `<a class="related-link" href="#" onclick="openArticle(${r.id});return false;">→ ${r.title}</a>`).join('');
+  document.getElementById('article-content').innerHTML = a.content + `
+    <div class="related-articles"><h3>Artículos relacionados</h3><div class="related-list">${relatedHTML}</div></div>`;
+  const view = document.getElementById('article-view');
+  view.style.display = 'block';
+  view.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeArticle() {
+  document.getElementById('article-view').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function showHome() { closeArticle(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+function openModal(name) { document.getElementById('modal-' + name).classList.add('open'); }
+function closeModal(name) { document.getElementById('modal-' + name).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+function acceptCookies() { localStorage.setItem('cookieConsent','accepted'); document.getElementById('cookie-banner').style.display='none'; }
+function rejectCookies() { localStorage.setItem('cookieConsent','rejected'); document.getElementById('cookie-banner').style.display='none'; }
+if (localStorage.getItem('cookieConsent')) document.getElementById('cookie-banner').style.display='none';
+
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  const show = links.style.display === 'flex';
+  links.style.cssText = show ? '' : 'display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:white;padding:16px 24px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,0.08);';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeArticle(); document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open')); }
+});
+</script>
+</body>
+</html>
